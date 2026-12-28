@@ -19,6 +19,7 @@ body{font-family:AS,system-ui,sans-serif;max-width:430px}#app{min-height:calc(10
 .ic{height:52px;border-radius:14px;padding:0;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center}.row.ics{flex-wrap:nowrap}.ics>button{min-width:0}
 .reg .row{margin:2px 0 7px;flex-wrap:nowrap}.reg .row>button{min-height:34px;min-width:0}.reg .row>.ic{min-height:52px}
 dialog{margin:auto auto 0;width:100%;max-width:430px;border-radius:24px 24px 0 0;line-height:1.8}
+.main .ring{width:calc(100% + 20px);margin:0 -10px}.gear{width:52px;height:52px;padding:0}
 </style></head><body><div id="app"></div><dialog id="dlg"></dialog><input type="file" id="file" accept=".json,application/json" hidden>
 <script>
 "use strict";
@@ -51,22 +52,22 @@ const curta=s=>+s.slice(8)+' '+MES(s)+' '+s.slice(0,4);
 const longa=s=>new Date(s+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
 const diaDe=k=>{const c=cycles().filter(c=>c.s<=num(k)).pop();return c?num(k)-c.s+1:null};
 function ring(c){
- let g='',ms='';const now=num(today()),r=Math.min(11,320/c.len);
- for(let i=0;i<c.len;i++){const n=c.s+i,a=i/c.len*2*Math.PI-Math.PI/2,x=170+118*Math.cos(a),y=140+118*Math.sin(a),f=(D[iso(n)]||{}).f,h=n===now;
+ let g='',ms='';const now=num(today()),r=Math.min(15,435/c.len);
+ for(let i=0;i<c.len;i++){const n=c.s+i,a=i/c.len*2*Math.PI-Math.PI/2,x=170+145*Math.cos(a),y=170+145*Math.sin(a),f=(D[iso(n)]||{}).f,h=n===now;
   const fill=f>1?'#b0365f':f===1?'#f2b8c8':h?'#5b2a4e':'#fbf0f2',st=f||h||n>now?'none':'#c98ca6';
-  g+=`<g data-day="${iso(n)}"><circle cx="${x}" cy="${y}" r="${h?r+3:r}" fill="${fill}" stroke="${st}" stroke-width="1.3"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${h?14:11}" font-weight="${h?700:400}" fill="${f>1||(h&&f!==1)?'#fff':n>now?'#8d6b80':'#5b2a4e'}">${+iso(n).slice(8)}</text></g>`;
+  g+=`<g data-day="${iso(n)}"><circle cx="${x}" cy="${y}" r="${h?r+2:r}" fill="${fill}" stroke="${st}" stroke-width="1.3"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="${h?17:15}" font-weight="${h?700:400}" fill="${f>1||(h&&f!==1)?'#fff':n>now?'#8d6b80':'#5b2a4e'}">${+iso(n).slice(8)}</text></g>`;
   const l=age(n),d=v=>Math.min(Math.abs(l-v),1-Math.abs(l-v))*29.53;
-  for(const v of [0,.5])if(d(v)<=.5)ms+=`<circle cx="${170+142*Math.cos(a)}" cy="${140+142*Math.sin(a)}" r="8" fill="${v?'#fff':'#5b2a4e'}" stroke="#5b2a4e" stroke-width="1.3"/>`}
+  for(const v of [0,.5])if(d(v)<=.5)ms+=`<circle cx="${170+117*Math.cos(a)}" cy="${170+117*Math.sin(a)}" r="8" fill="${v?'#fff':'#5b2a4e'}" stroke="#5b2a4e" stroke-width="1.3"/>`}
  const l=age(now),nome=l<.034||l>.966?'lua nova':Math.abs(l-.5)<.034?'lua cheia':Math.abs(l-.25)<.034?'quarto crescente':Math.abs(l-.75)<.034?'quarto minguante':l<.5?'lua crescente':'lua minguante';
- return `<svg viewBox="0 -14 340 308">${g}${ms}${moon(170,118,44,l)}<text x="170" y="192" text-anchor="middle" font-size="16" fill="#5b2a4e">${nome}</text></svg>`;
+ return `<svg class="ring" viewBox="8 8 324 324">${g}${ms}${moon(170,150,44,l)}<text x="170" y="224" text-anchor="middle" font-size="16" fill="#5b2a4e">${nome}</text></svg>`;
 }
 function main(){
  const c=cycles().pop(),k=today(),w=new Date().toLocaleDateString('pt-BR',{weekday:'long'}).replace('-feira','');
- return `<button class="gear" data-go="dados" aria-label="Meus dados">⚙︎</button><div class="main"><div style="text-align:center"><small>${w}, ${longa(k)}</small><h1 style="font-size:34px">${c?`Dia ${num(k)-c.s+1} <span style="font-weight:400;font-size:22px">do ciclo</span>`:'Ciclo'}</h1></div>
+ return `<button class="gear" data-go="dados" aria-label="Meus dados"><svg style="width:34px;height:34px;margin:auto" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="#fbf0f2"/><circle cx="15" cy="17" r="2.5" fill="#fbf0f2"/></svg></button><div class="main"><div style="text-align:center"><small>${w}, ${longa(k)}</small><h1 style="font-size:34px">${c?`Dia ${num(k)-c.s+1} <span style="font-weight:400;font-size:22px">do ciclo</span>`:'Ciclo'}</h1></div>
  ${c?ring(c):`<button class="big" data-day="${k}">Registrar hoje</button>`}<small style="text-align:center">Toque numa data para ver o registro${Object.keys(D).length&&(!last||Date.now()-last>30*864e5)?'<br>Seu backup está desatualizado.':''}</small><button class="big" data-go="graf">Ver gráficos</button></div>`;
 }
 function ver(k){const r=D[k],l=a=>a?t(a.join(', ').toLowerCase()||'nenhum'):'—',n=diaDe(k);
- dlg.innerHTML=`<div class="row"><b style="font-size:20px">${longa(k)}${n?' · dia '+n:''}</b><button class="plain" style="flex:0" data-act="close">×</button></div>`+(r?`<div>Fluxo: <b>${(FL[r.f]||'—').toLowerCase()}</b></div><div class="row">${Object.entries(ESC).map(([a,n])=>`<span>${n.replace('Energia ','')} <b>${t(r[a]||'—')}</b></span>`).join('')}</div><div>Dor: <b>${l(r.dor)}</b></div><div>Movimento: <b>${l(r.mov)}</b></div>${r.nota?'<div>Nota: '+t(r.nota)+'</div>':''}${r.outros?'<div>Outros: '+t(r.outros.join(', '))+'</div>':''}`:'<p>Sem registro.</p>')+(k<=today()?`<button class="big on" data-edit="${k}">${r?'Editar registro':'Registrar'}</button>`:'');
+ dlg.innerHTML=`<div class="row"><b style="font-size:20px">${longa(k)}${n?' · dia '+n:''}</b><button class="plain" style="flex:0" data-act="close">×</button></div>`+(r?`<div>Fluxo: <b>${(FL[r.f]||'—').toLowerCase()}</b></div><div class="row">${Object.entries(ESC).map(([a,n])=>`<span>${n.replace('Energia ','').replace(/^./,x=>x.toUpperCase())} <b>${t(r[a]||'—')}</b></span>`).join('')}</div><div>Dor: <b>${l(r.dor)}</b></div><div>Movimento: <b>${l(r.mov)}</b></div>${r.nota?'<div>Nota: '+t(r.nota)+'</div>':''}${r.outros?'<div>Outros: '+t(r.outros.join(', '))+'</div>':''}`:'<p>Sem registro.</p>')+(k<=today()?`<button class="big on" data-edit="${k}">${r?'Editar registro':'Registrar'}</button>`:'');
  if(!dlg.open)dlg.showModal()}
 let ek;
 function edit(k){ek=k;dlg.close();view='reg';render();scrollTo(0,0)}
@@ -91,9 +92,9 @@ function graf(){
  const all=cycles(),c=all[all.length-1-ci],x=`<button class="plain" data-go="main">×</button>`;if(!c)return x+'Sem dados.';
  const Y=v=>80-(v-1)*17;
  return `<div style="position:sticky;top:env(safe-area-inset-top);background:#fbf0f2"><div class="row">${x.replace('class="plain"','style="flex:0" class="plain"')}<button style="flex:0" class="plain" data-c="1" ${ci>=all.length-1?'disabled':''}>‹</button><b>${curta(iso(c.s))} – ${curta(iso(c.s+c.len-1))}</b><button style="flex:0" class="plain" data-c="-1" ${ci?'':'disabled'}>›</button></div><svg viewBox="0 0 338 18">${bands(c,18,1)}</svg></div>
- ${sec('Escalas',chips()+`<svg viewBox="0 0 338 108">${bands(c,92)}${[1,3,5].map(v=>`<text x="48" y="${Y(v)+4}" font-size="12" fill="#8d6b80">${v}</text>`).join('')}${line(c,esc,'#5b2a4e',c.len,X,Y,2.2)}${axis(c,106)}</svg>`)}${sec('Movimento <small>· total de dias à direita</small>',dots(c,'mov',MOV,CORM))}${sec('Dor',dots(c,'dor',DOR,COR))}<p><small>Fases estimadas pelo calendário, não confirmadas.</small></p><button class="big" data-go="comp">Comparar 3 ciclos</button>`;
+ ${sec('Energia',chips()+`<svg viewBox="0 0 338 108">${bands(c,92)}${[1,3,5].map(v=>`<text x="48" y="${Y(v)+4}" font-size="12" fill="#8d6b80">${v}</text>`).join('')}${line(c,esc,'#5b2a4e',c.len,X,Y,2.2)}${axis(c,106)}</svg>`)}${sec('Movimento',dots(c,'mov',MOV,CORM))}${sec('Dor',dots(c,'dor',DOR,COR))}<p></p><button class="big" data-go="comp">Comparar 3 ciclos</button>`;
 }
-const chips=()=>`<div class="row chips">${Object.entries(ESC).map(([k,n])=>`<button class="${k===esc?'on':''}" data-esc="${k}">${n.replace('Energia ','')}</button>`).join('')}</div>`;
+const chips=()=>`<div class="row chips">${Object.entries(ESC).map(([k,n])=>`<button class="${k===esc?'on':''}" data-esc="${k}">${n.replace('Energia ','').replace(/^./,x=>x.toUpperCase())}</button>`).join('')}</div>`;
 function comp(){
  const cs=cycles().slice(-3),L=Math.max(29,...cs.map(c=>c.len)),cor=['#e8a0b8','#8a6fc0','#5b2a4e'].slice(-cs.length),x=(i,L)=>44+i*260/(L-1),y=v=>100-(v-1)*20;
  const nome=c=>MES(iso(c.s))+'/'+MES(iso(c.s+c.len-1));
